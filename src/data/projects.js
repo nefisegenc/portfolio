@@ -22,9 +22,7 @@ export const projects = [
             "/img/nature-devices.webp",
             "/img/nature-mobile.webp",
         ],
-        // The redesign isn't live yet; add the link once it replaces the old site.
-        link: null,
-        status: "Launching soon",
+        link: "https://www.naturekahve.com.tr",
         github: null,
         tech: ["HTML5", "CSS3", "Vanilla JavaScript", "Netlify"],
         role: "Design & Frontend Development",

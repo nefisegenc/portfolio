@@ -15,7 +15,6 @@ export const projectsTr = {
         ],
         role: "Tasarım ve Frontend Geliştirme",
         year: "Eylül 2026",
-        status: "Yakında yayında",
     },
     soap: {
         tagline: "El yapımı zeytinyağlı sabun markası için e-ticaret",
