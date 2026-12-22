@@ -180,7 +180,7 @@ const DesignGallery = ({ projects, color }) => {
     const [category, setCategory] = useState(0);
     const [zoomed, setZoomed] = useState(null);
     const categories = projects[client].categories;
-    const { images, portrait } = categories[category];
+    const { images, ratio } = categories[category];
     return (
         <div className="space-y-3">
             <Tabs
@@ -193,12 +193,13 @@ const DesignGallery = ({ projects, color }) => {
                 }}
             />
             <Tabs items={categories.map((c) => c.name)} active={category} onChange={setCategory} color="#2A2340" />
-            <div className={`grid grid-cols-2 gap-2.5 ${portrait ? "sm:grid-cols-4" : "sm:grid-cols-3"}`}>
+            <div className={`grid grid-cols-2 gap-2.5 ${ratio ? "sm:grid-cols-4" : "sm:grid-cols-3"}`}>
                 {images.map((item, i) => (
                     <button
                         key={item.video ?? item}
                         onClick={() => setZoomed(i)}
-                        className={`group relative overflow-hidden rounded-xl border-2 border-line bg-cream ${portrait ? "aspect-[9/16]" : "aspect-square"}`}
+                        className="group relative overflow-hidden rounded-xl border-2 border-line bg-cream"
+                        style={{ aspectRatio: ratio ?? 1 }}
                         aria-label={`${categories[category].name} ${i + 1}`}
                     >
                         <img src={item.poster ?? item} alt="" loading="lazy" className="h-full w-full object-cover transition duration-500 group-hover:scale-105" />

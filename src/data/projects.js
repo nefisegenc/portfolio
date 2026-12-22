@@ -3,7 +3,8 @@
 // orders the quick view from newest to oldest.
 // Images are optimized WebP files in public/img; posters/ holds the small
 // versions used as 3D textures.
-// Design gallery items are image paths, or { video, poster } for reels.
+// Design gallery items are image paths, or { video, poster } for reels. A
+// category's `ratio` sets the shape of its thumbnails (square by default).
 
 export const projects = [
     {
@@ -245,8 +246,26 @@ export const projects = [
                 thumbnail: "/img/nature-reel-brew.webp",
                 categories: [
                     {
+                        name: "Posts",
+                        ratio: "4 / 5",
+                        images: [
+                            "/img/nature-post-glossary.webp",
+                            "/img/nature-post-calibration.webp",
+                            "/img/nature-post-myth.webp",
+                            "/img/nature-post-clients.webp",
+                            "/img/nature-post-intro.webp",
+                            "/img/nature-post-beans.webp",
+                            "/img/nature-post-patisserie.webp",
+                            "/img/nature-post-crema.webp",
+                            "/img/nature-post-doppio.webp",
+                            "/img/nature-post-cafe.webp",
+                            "/img/nature-post-calibration-2.webp",
+                            "/img/nature-post-blend.webp",
+                        ],
+                    },
+                    {
                         name: "Reels & Stories",
-                        portrait: true,
+                        ratio: "9 / 16",
                         images: [
                             { video: "/video/nature-reel-brew.mp4", poster: "/img/nature-reel-brew.webp" },
                             { video: "/video/nature-reel-newyear.mp4", poster: "/img/nature-reel-newyear.webp" },

@@ -141,6 +141,7 @@ export const projectsTr = {
 // Short labels reused across content: design categories, tech and skill names.
 export const termsTr = {
     "Social Media": "Sosyal Medya",
+    Posts: "Gönderiler",
     "Reels & Stories": "Reels ve Hikâyeler",
     Signage: "Tabela",
     Marketing: "Pazarlama",
