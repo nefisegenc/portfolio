@@ -20,7 +20,7 @@ export const projectsTr = {
     soap: {
         tagline: "El yapımı zeytinyağlı sabun markası için e-ticaret",
         description:
-            "Gaziantep'in yüzyıllık sabun geleneğinden gelen, Hollanda'da tasarlanan vegan ve el yapımı zeytinyağlı sabun markası The Soap Opera için web sitesi ve online mağaza. Mağazayı tasarlayıp geliştirdim: doğadan ilham alan sakin bir arayüz, sepet ve Stripe ile ödeme, yedi dil desteği.",
+            "Gaziantep'in yüzyıllık sabun geleneğinden gelen, Hollanda'da tasarlanan vegan ve el yapımı zeytinyağlı sabun markası The Soap Opera için web sitesi ve online mağaza. Baştan sona ben tasarlayıp geliştirdim: doğadan ilham alan sakin ve yedi dilli bir arayüz, sepet ve her siparişin fiyatını katalogdan alıp kargosunu ülkeye göre hesaplayarak Stripe'a ileten sunucu tarafı bir ödeme akışı.",
         features: [
             "Sepet ve Stripe Checkout ile ödeme",
             "7 dil: TR, EN, NL, DE, FR, ES, IT",
@@ -28,7 +28,7 @@ export const projectsTr = {
             "Gizlilik, çerez ve KVKK sayfaları",
             "Elle çizilmiş ikonlarla sakin, markaya özgü arayüz",
         ],
-        role: "Tasarım ve Frontend Geliştirme",
+        role: "Tasarım ve Full-Stack Geliştirme",
         year: "Temmuz 2026",
     },
     hypatia: {
@@ -90,7 +90,7 @@ export const projectsTr = {
     isimiz: {
         tagline: "İlk profesyonel web projem",
         description:
-            "İlk profesyonel web geliştirme projem (2022): kadın girişimcilere yönelik iş hizmetlerini tanıtan kurumsal bir web sitesi. Responsive yerleşim ve web temellerine odaklandığım bu proje, frontend kariyerimin temelini attı.",
+            "İlk profesyonel web geliştirme projem (2022): kadın girişimcilere yönelik iş hizmetlerini tanıtan kurumsal bir web sitesi. Responsive yerleşim ve web temellerine odaklandığım bu proje, yazılım kariyerimin temelini attı.",
         features: [
             "İlk profesyonel web projem",
             "Kurumsal marka kimliği",
@@ -177,10 +177,10 @@ export const termsTr = {
 };
 
 export const personalTr = {
-    title: "Front-End Geliştirici",
+    title: "Full-Stack Geliştirici",
     location: "İstanbul, Türkiye",
     about:
-        "React, JavaScript, HTML ve CSS konusunda yetkin bir front-end geliştiriciyim. Kullanıcı dostu ve responsive arayüzler geliştiriyorum; proje yönetimi deneyimimle desteklenen güçlü problem çözme becerilerim var. Git'e hâkimim, VS Code gibi modern IDE'ler kullanıyor ve bileşen tabanlı front-end çalışmalarımda nesne yönelimli prensipleri uyguluyorum. Türkçe ve İngilizceyi akıcı, Almancayı temel düzeyde konuşuyorum.",
+        "Web ve mobil uygulamaları uçtan uca geliştiren bir full-stack geliştiriciyim. Ön yüzde React, Next.js, React Native ve TypeScript ile hızlı, kullanıcı dostu arayüzler tasarlayıp geliştiriyorum. Sunucu tarafında Node.js, PostgreSQL ve Firebase ile çalışıyorum: API'ler, veri modelleri, erişim kuralları ve Stripe ile ödeme. Matematik eğitimim, UI/UX sertifikam ve proje yönetimi deneyimim problemlere yaklaşımımı şekillendiriyor. Türkçe ve İngilizceyi akıcı, Almancayı temel düzeyde konuşuyorum.",
     education: {
         degree: "Matematik Lisans",
         location: "İzmir, Türkiye",

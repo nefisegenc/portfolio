@@ -44,7 +44,7 @@ export const projects = [
         title: "The Soap Opera",
         tagline: "E-commerce for a handmade olive oil soap brand",
         description:
-            "Website and online store for The Soap Opera, a vegan, handmade olive oil soap brand rooted in Gaziantep's centuries-old soap tradition and designed in the Netherlands. I designed and built the storefront: a calm, nature-inspired interface with a cart and Stripe checkout, served in seven languages.",
+            "Website and online store for The Soap Opera, a vegan, handmade olive oil soap brand rooted in Gaziantep's centuries-old soap tradition and designed in the Netherlands. I designed and built it end to end: a calm, nature-inspired interface in seven languages, a cart, and a server-side checkout that takes every price from the catalogue and works out shipping by country before handing the order to Stripe.",
         cover: "/img/soap-cover.webp",
         gallery: [
             "/img/soap-site-hero.webp",
@@ -57,7 +57,7 @@ export const projects = [
         link: "https://www.thesoapopera.co",
         github: "https://github.com/nefisegenc/the-soap-opera",
         tech: ["Next.js 16", "React 19", "TypeScript", "Tailwind CSS 4", "Stripe Checkout", "Vercel"],
-        role: "Design & Frontend Development",
+        role: "Design & Full-Stack Development",
         year: "July 2026",
         date: "2026-07",
         features: [
@@ -164,7 +164,7 @@ export const projects = [
         title: "İşimiz Var Gücümüz Var",
         tagline: "My first professional web project",
         description:
-            "My first professional web development project (2022): a corporate website showcasing business services for women entrepreneurs. It laid the foundation for my frontend career, with a focus on responsive layout and web fundamentals.",
+            "My first professional web development project (2022): a corporate website showcasing business services for women entrepreneurs. It laid the foundation for my development career, with a focus on responsive layout and web fundamentals.",
         cover: "/img/isimiz-cover.webp",
         gallery: ["/img/isimiz-hero.webp", "/img/isimiz-services.webp", "/img/isimiz-values.webp", "/img/isimiz-shop.webp"],
         link: "https://www.isimizvargucumuzvar.com/",
@@ -344,14 +344,14 @@ export const getProject = (id) => projects.find((p) => p.id === id);
 
 export const personalInfo = {
     name: "Nefise Nur Genç",
-    title: "Front-End Developer",
+    title: "Full-Stack Developer",
     email: "nefisenurgenc@gmail.com",
     location: "İstanbul, Turkey",
     linkedin: "https://www.linkedin.com/in/nefise-gen%C3%A7-67ba66226/",
     github: "https://github.com/nefisegenc",
     youtube: "https://www.youtube.com/@hypatiaateam",
     about:
-        "I'm a front-end developer skilled in React, JavaScript, HTML, and CSS. I create user-friendly and responsive interfaces, with strong problem-solving abilities backed by experience in project management. I'm proficient in Git, use modern IDEs like VS Code, and apply object-oriented principles in my component-based front-end work. Fluent in Turkish, English, and conversant in German.",
+        "I'm a full-stack developer who builds web and mobile apps end to end. On the front end I design and build fast, user-friendly interfaces with React, Next.js, React Native and TypeScript. On the server side I work with Node.js, PostgreSQL and Firebase: API routes, data models, access rules and Stripe payments. My mathematics degree, UI/UX training and project management experience shape how I solve problems. Fluent in Turkish and English, conversant in German.",
     skills: {
         Programming: ["JavaScript", "TypeScript", "Node.js", "HTML", "CSS", "SCSS", "Dart", "SQL", "Python"],
         Frameworks: [
@@ -366,7 +366,7 @@ export const personalInfo = {
             "Bootstrap",
             "jQuery",
         ],
-        Databases: ["Firebase", "MongoDB", "Microsoft SQL Server"],
+        Databases: ["PostgreSQL", "Supabase", "Firebase", "MongoDB", "Microsoft SQL Server"],
         "AI tools": ["Claude Code", "Claude", "ChatGPT", "OpenAI Codex", "Gemini"],
         "AI skills": ["AI-assisted development", "Prompt engineering", "AI image generation", "LLM data training & evaluation"],
         "Version control & tools": ["Git", "GitHub", "Visual Studio Code", "WebStorm"],

@@ -104,7 +104,7 @@ export const strings = {
 
         "quick.portfolio": "Portfolio",
         "quick.hello": "Hi, I’m Nefise.",
-        "quick.tagline": "I build friendly, fast interfaces.",
+        "quick.tagline": "I build web and mobile apps end to end.",
         "quick.projects": "Projects",
         "quick.about": "About me",
         "quick.play": "Play",
@@ -339,7 +339,7 @@ export const strings = {
 
         "quick.portfolio": "Portfolyo",
         "quick.hello": "Merhaba, ben Nefise.",
-        "quick.tagline": "Kullanıcı dostu, hızlı arayüzler geliştiriyorum.",
+        "quick.tagline": "Web ve mobil uygulamaları uçtan uca geliştiriyorum.",
         "quick.projects": "Projeler",
         "quick.about": "Hakkımda",
         "quick.play": "Oyna",

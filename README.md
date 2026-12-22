@@ -1,6 +1,6 @@
 # Nefise's Island
 
-Interactive portfolio of Nefise Nur Genç, front-end developer. Visitors walk around a small floating island where every building is one of my projects.
+Interactive portfolio of Nefise Nur Genç, full-stack developer. Visitors walk around a small floating island where every building is one of my projects.
 
 ## Features
 
