@@ -1,11 +1,39 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { track } from "../analytics";
 import { AnimatePresence, motion } from "framer-motion";
 import { useProject, useT } from "../i18n";
 import { getLandmark } from "../data/world";
 import { useStore } from "../store";
 import { Drawer, Section } from "./Drawer";
-import { CheckIcon, ChevronLeft, ChevronRight, CloseIcon, ExternalIcon, GithubIcon } from "./icons";
+import { CheckIcon, ChevronLeft, ChevronRight, CloseIcon, ExternalIcon, GithubIcon, PlayIcon } from "./icons";
+
+const Reel = ({ video, poster }) => {
+    const ref = useRef();
+    const sound = useStore((s) => s.sound);
+    const setVideoOpen = useStore((s) => s.setVideoOpen);
+    useEffect(() => {
+        // Focused so Space pauses the reel.
+        ref.current?.focus({ preventScroll: true });
+        setVideoOpen(true);
+        return () => setVideoOpen(false);
+    }, [setVideoOpen]);
+
+    return (
+        <video
+            ref={ref}
+            src={video}
+            poster={poster}
+            controls
+            autoPlay
+            playsInline
+            muted={!sound}
+            className="aspect-[9/16] max-h-full max-w-full rounded-2xl object-contain shadow-2xl outline-none"
+            onClick={(e) => e.stopPropagation()}
+            // Keep Space from reaching the island, where it means "jump".
+            onKeyDown={(e) => e.code === "Space" && e.stopPropagation()}
+        />
+    );
+};
 
 const Lightbox = ({ images, index, onChange, onClose }) => {
     const t = useT();
@@ -30,12 +58,16 @@ const Lightbox = ({ images, index, onChange, onClose }) => {
             exit={{ opacity: 0 }}
             onClick={onClose}
         >
-            <img
-                src={images[index]}
-                alt=""
-                className="max-h-full max-w-full rounded-2xl object-contain shadow-2xl"
-                onClick={(e) => e.stopPropagation()}
-            />
+            {images[index].video ? (
+                <Reel key={images[index].video} {...images[index]} />
+            ) : (
+                <img
+                    src={images[index]}
+                    alt=""
+                    className="max-h-full max-w-full rounded-2xl object-contain shadow-2xl"
+                    onClick={(e) => e.stopPropagation()}
+                />
+            )}
             <button onClick={onClose} aria-label={t("panel.closeImage")} className="icon-btn absolute right-4 top-4">
                 <CloseIcon />
             </button>
@@ -148,7 +180,7 @@ const DesignGallery = ({ projects, color }) => {
     const [category, setCategory] = useState(0);
     const [zoomed, setZoomed] = useState(null);
     const categories = projects[client].categories;
-    const images = categories[category].images;
+    const { images, portrait } = categories[category];
     return (
         <div className="space-y-3">
             <Tabs
@@ -161,15 +193,20 @@ const DesignGallery = ({ projects, color }) => {
                 }}
             />
             <Tabs items={categories.map((c) => c.name)} active={category} onChange={setCategory} color="#2A2340" />
-            <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3">
-                {images.map((src, i) => (
+            <div className={`grid grid-cols-2 gap-2.5 ${portrait ? "sm:grid-cols-4" : "sm:grid-cols-3"}`}>
+                {images.map((item, i) => (
                     <button
-                        key={src}
+                        key={item.video ?? item}
                         onClick={() => setZoomed(i)}
-                        className="group aspect-square overflow-hidden rounded-xl border-2 border-line bg-cream"
+                        className={`group relative overflow-hidden rounded-xl border-2 border-line bg-cream ${portrait ? "aspect-[9/16]" : "aspect-square"}`}
                         aria-label={`${categories[category].name} ${i + 1}`}
                     >
-                        <img src={src} alt="" loading="lazy" className="h-full w-full object-cover transition duration-500 group-hover:scale-105" />
+                        <img src={item.poster ?? item} alt="" loading="lazy" className="h-full w-full object-cover transition duration-500 group-hover:scale-105" />
+                        {item.video && (
+                            <span className="absolute bottom-2 right-2 grid h-9 w-9 place-items-center rounded-full bg-ink/70 text-white">
+                                <PlayIcon size={16} />
+                            </span>
+                        )}
                     </button>
                 ))}
             </div>

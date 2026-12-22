@@ -138,6 +138,10 @@ export const useStore = create((set, get) => ({
         set({ sound });
     },
 
+    // True while a reel is open, so the island music doesn't play over it.
+    videoOpen: false,
+    setVideoOpen: (videoOpen) => set({ videoOpen }),
+
     night: false,
     toggleNight: () => set({ night: !get().night, flash: get().flash + 1 }),
 

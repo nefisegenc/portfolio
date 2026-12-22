@@ -281,8 +281,8 @@ const stopMusic = () => {
 // --- Wiring -----------------------------------------------------------------
 
 const syncMusic = () => {
-    const { phase, sound } = useStore.getState();
-    if (ctx && ctx.state === "running" && sound && phase === "playing") startMusic();
+    const { phase, sound, videoOpen } = useStore.getState();
+    if (ctx && ctx.state === "running" && sound && phase === "playing" && !videoOpen) startMusic();
     else stopMusic();
 };
 
@@ -304,7 +304,7 @@ export const initSound = () => {
         if (state.sound !== prev.sound && master) {
             master.gain.setTargetAtTime(state.sound ? 1 : 0, ctx.currentTime, 0.1);
         }
-        if (state.phase !== prev.phase || state.sound !== prev.sound) syncMusic();
+        if (state.phase !== prev.phase || state.sound !== prev.sound || state.videoOpen !== prev.videoOpen) syncMusic();
         if (state.night !== prev.night) playSound("night");
         if (state.travelTarget && !prev.travelTarget) playSound("travel");
         if (state.panel && !prev.panel) playSound("open");

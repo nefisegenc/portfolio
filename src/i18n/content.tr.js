@@ -5,12 +5,13 @@ export const projectsTr = {
     nature: {
         tagline: "İstanbul'daki bir kahve tedarikçisi için web sitesi yenilemesi",
         description:
-            "2009'dan beri İstanbul'da ofislere, kafelere, otellere ve pastanelere kahve, profesyonel kahve makineleri, şurup ve teknik servis sağlayan NC Nature Kahve için yeni web sitesi. Yenileme, geniş ürün yelpazesini sıcak ve editoryal bir deneyime dönüştürüyor: aranabilir bir katalog, iki soruluk bir kahve bulucu ve etkileşimli bir makine vitrini. Hepsi framework kullanmadan, elle yazıldı.",
+            "2009'dan beri İstanbul'da ofislere, kafelere, otellere ve pastanelere kahve, profesyonel kahve makineleri, şurup ve teknik servis sağlayan NC Nature Kahve için yeni web sitesi. Yenileme, geniş ürün yelpazesini dört dilde sıcak ve editoryal bir deneyime dönüştürüyor: aranabilir bir katalog, iki soruluk bir kahve bulucu ve etkileşimli bir makine vitrini. Hepsi framework kullanmadan, elle yazıldı.",
         features: [
-            "Aranabilir katalog: 41 ürün, 225 şurup ve sos çeşidi",
+            "Aranabilir katalog: 150'den fazla ürün, 33 cihaz",
+            "Dört dil: Türkçe, İngilizce, Almanca ve sağdan sola Arapça",
             "“İki soruda size göre kahve” bulucusu",
             "İşaretli noktalarla etkileşimli makine vitrini",
-            "Anlık doğrulamalı teklif formu",
+            "Anlık doğrulamalı, WhatsApp'ta hazır mesaj olarak açılan teklif formu",
             "Elle yazılmış HTML, CSS ve JS, sitede barındırılan fontlar",
         ],
         role: "Tasarım ve Frontend Geliştirme",
@@ -130,8 +131,8 @@ export const projectsTr = {
     arts: {
         tagline: "Marka kimliği, sosyal medya, ambalaj ve 3D",
         description:
-            "Yaratıcı tasarım çalışmalarımdan bir seçki: marka kimlikleri, sosyal medya görselleri, tabela, ambalaj ve 3D. Adanın bu köşesi, koddan öte görsel estetiğe olan tutkumu gösteriyor.",
-        features: ["Marka kimliği", "Sosyal medya tasarımı", "Tabela ve basılı işler", "Ambalaj tasarımı", "3D modelleme ve render"],
+            "Yaratıcı tasarım çalışmalarımdan bir seçki: marka kimlikleri, sosyal medya görselleri ve reels videoları, tabela, ambalaj ve 3D. Adanın bu köşesi, koddan öte görsel estetiğe olan tutkumu gösteriyor.",
+        features: ["Marka kimliği", "Sosyal medya tasarımı ve reels", "Tabela ve basılı işler", "Ambalaj tasarımı", "3D modelleme ve render"],
         role: "Tasarımcı",
         year: "2023 – Günümüz",
     },
@@ -140,6 +141,7 @@ export const projectsTr = {
 // Short labels reused across content: design categories, tech and skill names.
 export const termsTr = {
     "Social Media": "Sosyal Medya",
+    "Reels & Stories": "Reels ve Hikâyeler",
     Signage: "Tabela",
     Marketing: "Pazarlama",
     Packaging: "Ambalaj",

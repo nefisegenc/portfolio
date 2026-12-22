@@ -3,6 +3,7 @@
 // orders the quick view from newest to oldest.
 // Images are optimized WebP files in public/img; posters/ holds the small
 // versions used as 3D textures.
+// Design gallery items are image paths, or { video, poster } for reels.
 
 export const projects = [
     {
@@ -10,7 +11,7 @@ export const projects = [
         title: "Nature Kahve",
         tagline: "Website redesign for an İstanbul coffee supplier",
         description:
-            "A new website for NC Nature Kahve, which has supplied offices, cafés, hotels and patisseries in İstanbul with coffee, professional coffee machines, syrups and technical service since 2009. The redesign turns a large product range into a warm, editorial experience with a searchable catalogue, a two-question coffee finder and an interactive machine showcase, all hand-built without frameworks.",
+            "A new website for NC Nature Kahve, which has supplied offices, cafés, hotels and patisseries in İstanbul with coffee, professional coffee machines, syrups and technical service since 2009. The redesign turns a large product range into a warm, editorial experience in four languages, with a searchable catalogue, a two-question coffee finder and an interactive machine showcase, all hand-built without frameworks.",
         cover: "/img/nature-cover.webp",
         gallery: [
             "/img/nature-about.webp",
@@ -22,17 +23,18 @@ export const projects = [
             "/img/nature-devices.webp",
             "/img/nature-mobile.webp",
         ],
-        link: "https://www.naturekahve.com.tr",
+        link: "https://naturekahve.com.tr",
         github: null,
-        tech: ["HTML5", "CSS3", "Vanilla JavaScript", "Netlify"],
+        tech: ["HTML5", "CSS3", "Vanilla JavaScript", "Python"],
         role: "Design & Frontend Development",
         year: "September 2026",
         date: "2026-09",
         features: [
-            "Searchable catalogue: 41 products, 225 syrup & sauce flavours",
+            "Searchable catalogue: 150+ products and 33 pieces of coffee equipment",
+            "Four languages: Turkish, English, German and right-to-left Arabic",
             "“Find your coffee in two questions” matcher",
             "Interactive machine showcase with hotspots",
-            "Quote request form with inline validation",
+            "Quote form with inline validation that opens as a ready-made WhatsApp message",
             "Hand-built HTML, CSS & JS with self-hosted fonts",
         ],
     },
@@ -227,7 +229,7 @@ export const projects = [
         title: "My Arts",
         tagline: "Brand identity, social media, packaging & 3D",
         description:
-            "A collection of my creative design work: brand identities, social media visuals, signage, packaging and 3D. This corner of the island shows my passion for visual aesthetics beyond code.",
+            "A collection of my creative design work: brand identities, social media visuals and reels, signage, packaging and 3D. This corner of the island shows my passion for visual aesthetics beyond code.",
         cover: "/img/arts-cover.webp",
         gallery: [],
         link: null,
@@ -236,8 +238,24 @@ export const projects = [
         role: "Designer",
         year: "2023 – Present",
         date: "2023",
-        features: ["Brand identity", "Social media design", "Signage & print", "Packaging design", "3D modelling & rendering"],
+        features: ["Brand identity", "Social media design & reels", "Signage & print", "Packaging design", "3D modelling & rendering"],
         designProjects: [
+            {
+                name: "Nature Kahve",
+                thumbnail: "/img/nature-reel-brew.webp",
+                categories: [
+                    {
+                        name: "Reels & Stories",
+                        portrait: true,
+                        images: [
+                            { video: "/video/nature-reel-brew.mp4", poster: "/img/nature-reel-brew.webp" },
+                            { video: "/video/nature-reel-newyear.mp4", poster: "/img/nature-reel-newyear.webp" },
+                            { video: "/video/nature-reel-rewind.mp4", poster: "/img/nature-reel-rewind.webp" },
+                            { video: "/video/nature-story-winter.mp4", poster: "/img/nature-story-winter.webp" },
+                        ],
+                    },
+                ],
+            },
             {
                 name: "Hypatia",
                 thumbnail: "/img/hypatia-social-1.webp",
