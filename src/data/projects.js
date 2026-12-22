@@ -8,6 +8,32 @@
 
 export const projects = [
     {
+        id: "mathrika",
+        title: "Mathrika",
+        tagline: "My own app that turns maths lessons into a daily game",
+        description:
+            "Mathrika is my own private app, not client work. Its purpose is to turn the maths lesson a teacher gives into a game the student plays every day, and to show the teacher exactly which idea a student has misunderstood. It covers grades 5 to 12 of the Turkish curriculum, with the student and teacher sides in one app. I'm designing and building all of it, from the screens to the database. It's still in development: not in the app stores yet, and the code is private.",
+        cover: "/img/mathrika-cover.webp",
+        gallery: ["/img/mathrika-student.webp", "/img/mathrika-monsters.webp", "/img/mathrika-teacher.webp"],
+        link: null,
+        github: null,
+        tech: ["React Native", "Expo", "TypeScript", "PostgreSQL", "Supabase", "Vitest"],
+        role: "Design & Full-Stack Development",
+        year: "2026 – Present",
+        date: "2026-12",
+        status: "In development",
+        features: [
+            "Mistake Monsters: make the same mistake three times and one appears, then beat it with questions on that exact idea",
+            "Daily quests, a unit map with boss battles and five kinds of maths game",
+            "Reviews that return at growing intervals, from the next day to two months later",
+            "Teacher side: homework, an explanation of each repeated mistake and a weekly report for parents",
+            "469 question generators covering all 239 learning outcomes",
+            "PostgreSQL database with row-level security on all 16 tables",
+            "Keeps answers offline and syncs them when the connection returns",
+            "550 automated tests",
+        ],
+    },
+    {
         id: "nature",
         title: "Nature Kahve",
         tagline: "Website redesign for an İstanbul coffee supplier",

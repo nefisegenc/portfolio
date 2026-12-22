@@ -1,6 +1,6 @@
 // Scatters trees, rocks and flowers across the island. Deterministic, so the
 // same positions feed both the renderer and the player's collision checks.
-import { isOpenGround, landmarks, PLAZA_RADIUS, WALK_RADIUS, rotateY, seeded } from "../data/world";
+import { distToSegment, isOpenGround, landmarks, PLAZA_RADIUS, WALK_RADIUS, rotateY, seeded } from "../data/world";
 import { arcadeColliders, onArcadeApproach } from "../data/arcade";
 
 const rand = seeded(20260930);
@@ -21,6 +21,19 @@ const scatter = (count, attempts, { minR = PLAZA_RADIUS + 2, maxR = WALK_RADIUS 
     return out;
 };
 
+// Poster boards stand beside each project's entrance.
+export const POSTER_OFFSET = { x: 2.3, z: 3.3, rot: -0.5 };
+
+export const posters = landmarks
+    .filter((l) => l.type === "project")
+    .map((l) => {
+        const [wx, wz] = rotateY(POSTER_OFFSET.x, POSTER_OFFSET.z, l.rotY);
+        return { id: l.id, x: l.x + wx, z: l.z + wz };
+    });
+
+// A tree that would hide a poster from someone on the plaza.
+const hidesPoster = (t) => posters.some((p) => distToSegment(t.x, t.z, 0, 0, p.x, p.z) < 1.4 * t.scale);
+
 const TREE_GREENS = ["#5E9E47", "#6FB14F", "#86C05A", "#4F8F42"];
 const BLOSSOM = ["#F6A5C0", "#F9C4D6"];
 
@@ -30,7 +43,7 @@ const inSpawnView = (p) => Math.abs(p.x) < 4.5 && p.z > 2 && p.z < 15;
 // Applied after the random draws so the rest of the island keeps its layout.
 const offApproach = (margin) => (p) => !onArcadeApproach(p.x, p.z, margin);
 
-export const trees = scatter(40, 900, { spacing: 2.6, margin: 0.4 }).filter((p) => !inSpawnView(p)).map((p) => {
+export const trees = scatter(44, 1100, { spacing: 2.6, margin: 0.4 }).filter((p) => !inSpawnView(p)).map((p) => {
     const kind = rand() < 0.32 ? "pine" : "round";
     const blossom = kind === "round" && rand() < 0.18;
     return {
@@ -40,7 +53,7 @@ export const trees = scatter(40, 900, { spacing: 2.6, margin: 0.4 }).filter((p) 
         rotation: rand() * Math.PI * 2,
         color: blossom ? BLOSSOM[Math.floor(rand() * BLOSSOM.length)] : TREE_GREENS[Math.floor(rand() * TREE_GREENS.length)],
     };
-}).filter(offApproach(2.2));
+}).filter(offApproach(2.2)).filter((t) => !hidesPoster(t));
 
 export const rocks = [
     ...scatter(12, 400, { spacing: 2, margin: 0.2, avoid: trees }),
@@ -77,24 +90,15 @@ export const grassPatches = scatter(18, 400, { minR: 6, spacing: 4, margin: -1.2
     radius: between(1.4, 2.6),
 }));
 
-// Lamps ring the plaza between the paths (one gives way to the arcade path).
-const LAMP_COUNT = 11;
-export const lamps = Array.from({ length: LAMP_COUNT }, (_, i) => {
-    const a = ((180 + (i + 0.5) * (360 / LAMP_COUNT)) * Math.PI) / 180;
+// Lamps ring the plaza midway between the paths (one gives way to the arcade path).
+const pathAngles = landmarks.map((l) => l.angle).sort((a, b) => a - b);
+export const lamps = pathAngles.map((from, i) => {
+    const to = pathAngles[i + 1] ?? pathAngles[0] + 360;
+    const a = (((from + to) / 2) * Math.PI) / 180;
     return { x: Math.sin(a) * (PLAZA_RADIUS + 0.7), z: -Math.cos(a) * (PLAZA_RADIUS + 0.7) };
 }).filter(offApproach(1));
 
 export const WELCOME_SIGN = { x: -1.1, z: 3.45, rot: 0.4 };
-
-// Poster boards stand beside each project's entrance.
-export const POSTER_OFFSET = { x: 2.3, z: 3.3, rot: -0.5 };
-
-export const posters = landmarks
-    .filter((l) => l.type === "project")
-    .map((l) => {
-        const [wx, wz] = rotateY(POSTER_OFFSET.x, POSTER_OFFSET.z, l.rotY);
-        return { id: l.id, x: l.x + wx, z: l.z + wz };
-    });
 
 export const colliders = [
     { x: 0, z: 0, r: 2.3 }, // fountain

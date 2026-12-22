@@ -2,6 +2,24 @@
 // back to the English text in src/data/projects.js.
 
 export const projectsTr = {
+    mathrika: {
+        tagline: "Matematik dersini her gün oynanan bir oyuna çeviren kendi uygulamam",
+        description:
+            "Mathrika benim kendi özel uygulamam; bir müşteri için yapılmadı. Amacı, öğretmenin verdiği matematik dersini öğrencinin her gün oynadığı bir oyuna dönüştürmek ve öğretmene, öğrencinin tam olarak neyi yanlış anladığını göstermek. 5–12. sınıf müfredatını kapsıyor; öğrenci ve öğretmen tarafı aynı uygulamada. Ekranlarından veritabanına kadar tamamını ben tasarlayıp geliştiriyorum. Geliştirme sürüyor: henüz mağazalarda yok ve kodu gizli.",
+        features: [
+            "Hata Canavarı: aynı hata üç kez yapılınca ortaya çıkıyor, tam o konudaki sorular çözülerek yeniliyor",
+            "Günlük görevler, boss savaşlı ünite haritası ve beş farklı matematik oyunu",
+            "Ertesi günden iki ay sonrasına kadar, giderek uzayan aralıklarla gelen tekrarlar",
+            "Öğretmen tarafı: ödev verme, tekrarlanan her hatanın açıklaması ve haftalık veli raporu",
+            "239 kazanımın tamamını kapsayan 469 soru üreteci",
+            "16 tablosunun hepsinde satır düzeyinde güvenlik olan PostgreSQL veritabanı",
+            "Yanıtları çevrimdışı saklıyor, bağlantı gelince eşitliyor",
+            "550 otomatik test",
+        ],
+        role: "Tasarım ve Full-Stack Geliştirme",
+        year: "2026 – Günümüz",
+        status: "Geliştirme aşamasında",
+    },
     nature: {
         tagline: "İstanbul'daki bir kahve tedarikçisi için web sitesi yenilemesi",
         description:

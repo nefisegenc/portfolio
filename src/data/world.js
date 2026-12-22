@@ -1,6 +1,7 @@
-// Island layout: eleven landmarks spread evenly around the plaza. Angles are measured clockwise
-// from north (-z); every
-// landmark's front (+z in its local space) faces the central plaza.
+// Island layout: twelve landmarks around the plaza. Neighbours are at least 27
+// degrees apart and have about the same clear ground between them. Angles are
+// measured clockwise from north (-z); every landmark's front (+z in its local
+// space) faces the central plaza.
 
 export const ISLAND_RADIUS = 28;
 export const WALK_RADIUS = 26;
@@ -21,7 +22,7 @@ const defs = [
     {
         id: "soap",
         kind: "soap",
-        angle: 343.6,
+        angle: 338.9,
         radius: 17,
         color: "#5E8C3A",
         label: "The Soap Opera",
@@ -29,9 +30,19 @@ const defs = [
         colliders: [[0, -0.4, 2.7], [-3.1, 1.6, 0.9], [2.9, 1.3, 0.7], [-3.4, -2.3, 0.4], [3.3, -2.0, 0.45], [3.6, 0.4, 0.35]],
     },
     {
+        id: "mathrika",
+        kind: "mathrika",
+        angle: 9.8,
+        radius: 17,
+        color: "#7C5CFF",
+        label: "Mathrika",
+        labelHeight: 7,
+        colliders: [[0, -0.4, 2.1], [-2.7, 1.2, 0.7]],
+    },
+    {
         id: "nature",
         kind: "nature",
-        angle: 16.4,
+        angle: 41.1,
         radius: 17,
         color: "#A0562B",
         label: "Nature Kahve",
@@ -41,7 +52,7 @@ const defs = [
     {
         id: "rime",
         kind: "rime",
-        angle: 81.8,
+        angle: 96.3,
         radius: 17,
         color: "#3D5A9E",
         label: "Rime",
@@ -51,7 +62,7 @@ const defs = [
     {
         id: "param",
         kind: "param",
-        angle: 114.5,
+        angle: 123.3,
         radius: 17.5,
         color: "#6D4AFF",
         label: "Param",
@@ -61,7 +72,7 @@ const defs = [
     {
         id: "paramtech",
         kind: "paramtech",
-        angle: 147.3,
+        angle: 150.3,
         radius: 17,
         color: "#12B5A5",
         label: "ParamTech",
@@ -113,7 +124,7 @@ const defs = [
     {
         id: "arts",
         kind: "arts",
-        angle: 310.9,
+        angle: 305.6,
         radius: 17,
         color: "#2F8FEF",
         label: "My Arts",
@@ -124,7 +135,7 @@ const defs = [
     {
         id: "hypatia",
         kind: "hypatia",
-        angle: 49.1,
+        angle: 68.1,
         radius: 17.5,
         color: "#B24BD8",
         label: "Hypatia",
@@ -171,7 +182,7 @@ export const seeded = (seed) => () => {
     return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
 };
 
-const distToSegment = (px, pz, ax, az, bx, bz) => {
+export const distToSegment = (px, pz, ax, az, bx, bz) => {
     const dx = bx - ax;
     const dz = bz - az;
     const t = Math.max(0, Math.min(1, ((px - ax) * dx + (pz - az) * dz) / (dx * dx + dz * dz)));

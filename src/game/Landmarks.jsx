@@ -5,6 +5,7 @@ import { POSTER_OFFSET } from "./scenery";
 import { Atelier } from "./landmarks/Atelier";
 import { FirstOffice } from "./landmarks/FirstOffice";
 import { Home } from "./landmarks/Home";
+import { MathBot } from "./landmarks/MathBot";
 import { NatureCafe } from "./landmarks/NatureCafe";
 import { PhoneKiosk } from "./landmarks/PhoneKiosk";
 import { TaskBoard } from "./landmarks/TaskBoard";
@@ -16,6 +17,7 @@ import { SoapShop } from "./landmarks/SoapShop";
 
 const MODELS = {
     soap: SoapShop,
+    mathrika: MathBot,
     nature: NatureCafe,
     mobile: PhoneKiosk,
     tasks: TaskBoard,
